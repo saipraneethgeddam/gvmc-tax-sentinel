@@ -77,15 +77,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "GVMC Property Tax Default Early Intervention System" },
+      {
+        name: "description",
+        content:
+          "AI-powered early intervention platform for Greater Visakhapatnam Municipal Corporation property tax revenue.",
+      },
+      { name: "author", content: "GVMC Revenue Department" },
+      { property: "og:title", content: "GVMC Property Tax Default Early Intervention System" },
+      {
+        property: "og:description",
+        content: "Predict property tax defaults before the due date and intervene early.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
+
     links: [
       {
         rel: "stylesheet",
