@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppPredictionsRouteImport } from './routes/_app/predictions'
 import { Route as AppPropertiesRouteImport } from './routes/_app/properties'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,6 +29,11 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPredictionsRoute = AppPredictionsRouteImport.update({
+  id: '/predictions',
+  path: '/predictions',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPropertiesRoute = AppPropertiesRouteImport.update({
   id: '/properties',
   path: '/properties',
@@ -37,11 +43,13 @@ const AppPropertiesRoute = AppPropertiesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof AppDashboardRoute
+  '/predictions': typeof AppPredictionsRoute
   '/properties': typeof AppPropertiesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof AppDashboardRoute
+  '/predictions': typeof AppPredictionsRoute
   '/properties': typeof AppPropertiesRoute
 }
 export interface FileRoutesById {
@@ -49,14 +57,21 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/predictions': typeof AppPredictionsRoute
   '/_app/properties': typeof AppPropertiesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/properties'
+  fullPaths: '/' | '/dashboard' | '/predictions' | '/properties'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/properties'
-  id: '__root__' | '/' | '/_app' | '/_app/dashboard' | '/_app/properties'
+  to: '/' | '/dashboard' | '/predictions' | '/properties'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_app/dashboard'
+    | '/_app/predictions'
+    | '/_app/properties'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -87,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/predictions': {
+      id: '/_app/predictions'
+      path: '/predictions'
+      fullPath: '/predictions'
+      preLoaderRoute: typeof AppPredictionsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/properties': {
       id: '/_app/properties'
       path: '/properties'
@@ -99,11 +121,13 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
+  AppPredictionsRoute: typeof AppPredictionsRoute
   AppPropertiesRoute: typeof AppPropertiesRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
+  AppPredictionsRoute: AppPredictionsRoute,
   AppPropertiesRoute: AppPropertiesRoute,
 }
 
