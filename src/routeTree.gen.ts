@@ -15,6 +15,7 @@ import { Route as AppAnalyticsRouteImport } from './routes/_app/analytics'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppPredictionsRouteImport } from './routes/_app/predictions'
 import { Route as AppPropertiesRouteImport } from './routes/_app/properties'
+import { Route as AppSmsRouteImport } from './routes/_app/sms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +46,11 @@ const AppPropertiesRoute = AppPropertiesRouteImport.update({
   path: '/properties',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSmsRoute = AppSmsRouteImport.update({
+  id: '/sms',
+  path: '/sms',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AppDashboardRoute
   '/predictions': typeof AppPredictionsRoute
   '/properties': typeof AppPropertiesRoute
+  '/sms': typeof AppSmsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AppDashboardRoute
   '/predictions': typeof AppPredictionsRoute
   '/properties': typeof AppPropertiesRoute
+  '/sms': typeof AppSmsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,12 +76,15 @@ export interface FileRoutesById {
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/predictions': typeof AppPredictionsRoute
   '/_app/properties': typeof AppPropertiesRoute
+  '/_app/sms': typeof AppSmsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/analytics' | '/dashboard' | '/predictions' | '/properties'
+  fullPaths:
+    '/' | '/analytics' | '/dashboard' | '/predictions' | '/properties' | '/sms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/analytics' | '/dashboard' | '/predictions' | '/properties'
+  to:
+    '/' | '/analytics' | '/dashboard' | '/predictions' | '/properties' | '/sms'
   id:
     | '__root__'
     | '/'
@@ -82,6 +93,7 @@ export interface FileRouteTypes {
     | '/_app/dashboard'
     | '/_app/predictions'
     | '/_app/properties'
+    | '/_app/sms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -133,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPropertiesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/sms': {
+      id: '/_app/sms'
+      path: '/sms'
+      fullPath: '/sms'
+      preLoaderRoute: typeof AppSmsRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -141,6 +160,7 @@ interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
   AppPredictionsRoute: typeof AppPredictionsRoute
   AppPropertiesRoute: typeof AppPropertiesRoute
+  AppSmsRoute: typeof AppSmsRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -148,6 +168,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
   AppPredictionsRoute: AppPredictionsRoute,
   AppPropertiesRoute: AppPropertiesRoute,
+  AppSmsRoute: AppSmsRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
